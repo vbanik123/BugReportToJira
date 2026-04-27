@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bug Report Enhancer — Drop a screenshot, get a JIRA ticket powered by AI">
+  <title>Bug Report Enhancer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Animated background orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- Main card -->
+    <div class="main-card">
+      <!-- Header / Tab Bar -->
+      <nav class="tab-bar" id="tab-bar">
+        <button class="tab-btn active" id="tab-btn-enhancer" data-tab="enhancer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Bug Report Enhancer
+        </button>
+        <button class="tab-btn" id="tab-btn-settings" data-tab="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </button>
+      </nav>
+
+      <!-- Tab Content: Bug Report Enhancer -->
+      <div class="tab-content active" id="tab-enhancer">
+        <!-- Drag & Drop Zone -->
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-content" id="drop-zone-content">
+            <div class="drop-icon">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <p class="drop-title">Drag & Drop Screenshot</p>
+            <p class="drop-subtitle">or click to browse files</p>
+            <p class="drop-formats">PNG, JPG, GIF, WebP — up to 10MB</p>
+          </div>
+          <!-- Image preview (hidden by default) -->
+          <div class="preview-container" id="preview-container" style="display:none;">
+            <img id="preview-image" alt="Screenshot preview">
+            <button class="remove-btn" id="remove-btn" title="Remove screenshot">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+            <div class="preview-filename" id="preview-filename"></div>
+          </div>
+          <input type="file" id="file-input" accept="image/*" hidden>
+        </div>
+
+        <!-- Additional Notes -->
+        <div class="notes-section">
+          <label for="additional-notes" class="field-label">Additional Notes</label>
+          <textarea
+            id="additional-notes"
+            class="notes-input"
+            placeholder="Describe what you were doing, expected vs actual behavior, or any relevant context..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="submit-btn" id="analyze-btn">
+          <span class="btn-content" id="btn-content">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+            </svg>
+            Analyze and push to JIRA
+          </span>
+          <span class="btn-loading" id="btn-loading" style="display:none;">
+            <div class="spinner"></div>
+            Analyzing...
+          </span>
+        </button>
+
+        <!-- Result area -->
+        <div class="result-area" id="result-area" style="display:none;">
+          <div class="result-header">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span id="result-title">Ticket Created!</span>
+          </div>
+          <div class="result-body">
+            <div class="result-field">
+              <span class="result-label">Issue Key:</span>
+              <a id="result-issue-link" href="#" target="_blank" class="result-value issue-link"></a>
+            </div>
+            <div class="result-field">
+              <span class="result-label">Summary:</span>
+              <span id="result-summary" class="result-value"></span>
+            </div>
+            <details class="result-details">
+              <summary>View Full Analysis</summary>
+              <pre id="result-description" class="result-description-text"></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Settings -->
+      <div class="tab-content" id="tab-settings">
+        <div class="settings-section">
+          <h2 class="section-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            JIRA Connection Details
+          </h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="jira-url" class="field-label">JIRA URL</label>
+              <input type="url" id="jira-url" class="form-input" placeholder="https://your-domain.atlassian.net">
+            </div>
+            <div class="form-group">
+              <label for="jira-project" class="field-label">Project Key</label>
+              <input type="text" id="jira-project" class="form-input" placeholder="KAN">
+            </div>
+            <div class="form-group">
+              <label for="jira-email" class="field-label">Email</label>
+              <input type="email" id="jira-email" class="form-input" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="jira-token" class="field-label">API Token</label>
+              <div class="input-with-icon">
+                <input type="password" id="jira-token" class="form-input" placeholder="Enter JIRA API token">
+                <button class="toggle-visibility" id="toggle-jira-token" title="Show/Hide">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="jira-issue-type" class="field-label">Issue Type</label>
+              <input type="text" id="jira-issue-type" class="form-input" placeholder="Bug">
+            </div>
+          </div>
+
+          <button class="test-btn" id="test-jira-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Test JIRA Connection
+          </button>
+          <div class="test-result" id="jira-test-result"></div>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="settings-section">
+          <h2 class="section-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+            GROQ API Configuration
+          </h2>
+
+          <div class="form-group" style="max-width:100%;">
+            <label for="groq-api-key" class="field-label">API Key</label>
+            <div class="input-with-icon">
+              <input type="password" id="groq-api-key" class="form-input" placeholder="gsk_...">
+              <button class="toggle-visibility" id="toggle-groq-key" title="Show/Hide">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <p class="field-hint">Get your free API key from <a href="https://console.groq.com" target="_blank">console.groq.com</a></p>
+          </div>
+
+          <button class="test-btn" id="test-groq-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Test GROQ Connection
+          </button>
+          <div class="test-result" id="groq-test-result"></div>
+        </div>
+
+        <div class="settings-actions">
+          <button class="save-btn" id="save-settings-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            Save Settings
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      Bug Report Enhancer v1.0 — Powered by GROQ Llama 4 Scout &amp; JIRA
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
